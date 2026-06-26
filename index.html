@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital@1&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+
+  body {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    background: #fff;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .panel {
+    width: 100%;
+    background: #FAFAF5;
+    border: 6px solid #8B0000;
+  }
+
+  /* HEADER */
+  .header {
+    background: #8B0000;
+    padding: 22px 30px 16px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 54px;
+    font-weight: 700;
+    color: #FAFAF5;
+    letter-spacing: 5px;
+    line-height: 1;
+  }
+  .header .hours {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 18px;
+    color: #F5C4B3;
+    letter-spacing: 3px;
+    margin-top: 8px;
+  }
+
+  /* BODY: two columns */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 20px 0 0;
+  }
+
+  .col {
+    padding: 0 24px 20px;
+  }
+  .col-left {
+    border-right: 2px solid #D0C8C0;
+  }
+
+  .cat {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #8B0000;
+    letter-spacing: 2px;
+    border-bottom: 3px solid #8B0000;
+    padding-bottom: 4px;
+    margin: 18px 0 10px;
+  }
+  .cat:first-child { margin-top: 0; }
+
+  .cat-special {
+    color: #6B0000;
+    border-color: #6B0000;
+    font-size: 17px;
+  }
+
+  .menu-item {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 19px;
+    color: #1a1a1a;
+    line-height: 1.55;
+  }
+  .menu-item .note {
+    font-style: italic;
+    font-size: 15px;
+    color: #777;
+  }
+  .menu-item.bold { font-weight: 700; }
+  .menu-item.red  { color: #8B0000; font-weight: 700; font-size: 21px; }
+
+  .sub-desc {
+    font-style: italic;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    padding-left: 2px;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .pill {
+    font-size: 15px;
+    color: #8B0000;
+    border: 2px solid #8B0000;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  /* KKC FAVES BAND */
+  .faves-band {
+    background: #8B0000;
+    padding: 18px 24px 14px;
+    text-align: center;
+    margin-top: 6px;
+  }
+  .faves-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 58px;
+    color: #FAFAF5;
+    line-height: 1;
+  }
+  .faves-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 5px;
+    color: #F5C4B3;
+    margin-top: 4px;
+  }
+  .faves-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .fave {
+    background: #6d0000;
+    color: #FAFAF5;
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    padding: 10px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .fave.dim {
+    background: #4a0000;
+    color: #F5C4B3;
+    border-style: dashed;
+    opacity: 0.7;
+  }
+  .faves-note {
+    font-size: 14px;
+    color: #F5C4B3;
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  
+
+  /* FOOTER */
+  .footer {
+    background: #8B0000;
+    text-align: center;
+    padding: 10px;
+  }
+  .footer span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #F5C4B3;
+  }
+
+  /* FLAVOR BAND */
+  .flavor-band {
+    background: #1e0606;
+    padding: 16px 24px 18px;
+  }
+  .flavor-header {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #F5C4B3;
+    text-align: center;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .flavor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px 20px;
+  }
+  .flavor-col-hdr {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #F5C4B3;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(245,196,179,0.3);
+    padding-bottom: 3px;
+    margin-bottom: 6px;
+  }
+  .flavor-col-hdr.gap { margin-top: 10px; }
+  .flavor-items {
+    font-size: 12px;
+    color: #E8D5C8;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+<div class="panel">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>KANE KAN COFFEE &amp; DONUTS</h1>
+    <div class="hours">Mon–Fri 6:30 AM – 2:00 PM &nbsp;|&nbsp; Sat 6:30 AM – 12:00 PM</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- LEFT COLUMN -->
+    <div class="col col-left">
+
+      <div class="cat">Coffee / Espresso</div>
+      <div class="menu-item">Espresso <span class="note">(decaf available)</span></div>
+      <div class="menu-item">Americano <span class="note">(decaf available)</span></div>
+      <div class="menu-item">Latte <span class="note">(decaf available)</span></div>
+
+      <div class="cat">Non-Coffee</div>
+      <div class="menu-item">Hot Tea <span class="note">(earl grey, peppermint)</span></div>
+      <div class="menu-item">Chai <span class="note">(tea or latte)</span></div>
+      <div class="menu-item">Hot Chocolate</div>
+      <div class="menu-item">Steamer</div>
+      <div class="menu-item">Blended Vanilla Bean</div>
+      <div class="menu-item">Blended Mocha</div>
+      <div class="menu-item">Blended Matcha</div>
+
+      <div class="cat">RedBull / Twisters</div>
+      <div class="menu-item">RedBull 8oz Can <span class="note">(variety incl. sugar free)</span></div>
+      <div class="menu-item">RedBull Twister <span class="note">(flavor &amp; cream)</span></div>
+      <div class="menu-item">SF RedBull Twister</div>
+
+      <div class="cat">Fruit Smoothies</div>
+      <div class="menu-item">Strawberry &nbsp;·&nbsp; Mango &nbsp;·&nbsp; Banana &nbsp;·&nbsp; Raspberry</div>
+
+      <div class="cat">Beverages</div>
+      <div class="menu-item">Chocolate Milk</div>
+      <div class="menu-item">OJ &nbsp;·&nbsp; Apple Juice &nbsp;·&nbsp; Water</div>
+      <div class="menu-item">Soda Pop</div>
+      <div class="menu-item">Iced Tea <span class="note">(sweetened or unsweetened)</span></div>
+
+      <div class="cat">Add-Ons</div>
+      <div class="pills">
+        <span class="pill">Espresso Shot</span>
+        <span class="pill">Oat Milk</span>
+        <span class="pill">Whip</span>
+        <span class="pill">Cold Foam</span>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col">
+
+      <div class="cat">Donuts</div>
+      <div class="menu-item">Donut Holes</div>
+      <div class="menu-item">Glazed &nbsp;·&nbsp; Cake &nbsp;·&nbsp; Old Fashion</div>
+      <div class="menu-item">Long John &nbsp;·&nbsp; Twist</div>
+      <div class="menu-item">Cinnamon Roll <span class="note">(baked or fried)</span></div>
+      <div class="menu-item">Donut Bread Pudding <span class="note">(Fridays)</span></div>
+
+      <div class="cat">Breakfast</div>
+      <div class="menu-item">Sausage Wrap <span class="note">(mild or spicy)</span></div>
+      <div class="menu-item">Full Biscuit &amp; Gravy</div>
+      <div class="menu-item">Half Biscuit &amp; Gravy</div>
+      <div class="menu-item">Cajun Pie <span class="note">(Fri &amp; Sat only)</span></div>
+
+      <div class="cat">Lunch</div>
+      <div class="menu-item">Mini Chickie</div>
+      <div class="sub-desc">Cranberry chicken salad on mini croissant · chips, cookie &amp; drink</div>
+
+      <div class="menu-item">Ham &amp; Cheese Croissant</div>
+      <div class="sub-desc">With chips, cookie &amp; drink</div>
+
+      <div class="menu-item">Turkey &amp; Cheese Croissant</div>
+      <div class="sub-desc">With chips, cookie &amp; drink</div>
+
+      <div class="menu-item">Taco Bombs</div>
+      <div class="sub-desc">Seasoned beef, cheese &amp; jalapeño in golden dough · salsa &amp; sour cream</div>
+
+      <div class="menu-item">Chicken Bacon Ranch Wrap</div>
+      <div class="sub-desc">Rotisserie chicken, bacon, ranch, romaine, cheese · chips, cookie &amp; drink</div>
+
+    </div>
+  </div>
+
+  <!-- KKC FAVES -->
+  <div class="faves-band">
+    <div class="faves-title">KKC Faves</div>
+    <div class="faves-sub">H O T &nbsp; · &nbsp; I C E D &nbsp; · &nbsp; B L E N D E D</div>
+    <div class="faves-grid">
+      <div class="fave">The BWG</div>
+      <div class="fave">Caramelicious</div>
+      <div class="fave">Almond Joy</div>
+      <div class="fave">Snickers</div>
+      <div class="fave">Snowberry</div>
+      <div class="fave">Samoa Cookie</div>
+      <div class="fave">The Educator</div>
+      <div class="fave dim">Seasonal</div>
+    </div>
+    <div class="faves-note">Available hot, iced, or blended &nbsp;·&nbsp; Ask about our current seasonal</div>
+  </div>
+
+  <!-- FLAVOR REFERENCE -->
+  <div class="flavor-band">
+    <div class="flavor-header">Syrup &nbsp;·&nbsp; Sugar Free &nbsp;·&nbsp; Sauce Flavors &nbsp;—&nbsp; Ask about seasonal additions</div>
+    <div class="flavor-grid">
+      <div>
+        <div class="flavor-col-hdr">Syrup Flavors</div>
+        <div class="flavor-items">Raspberry · Blackberry · Blueberry · Strawberry · Watermelon · Mango · Peach · Coconut · Pineapple · Apple · Green Apple · Blue Raspberry · Cherry · Pure Cane · Honey · Caramel · Salted Caramel · White Chocolate · Vanilla · Hazelnut · Chai · Cupcake · Almond · Cinnamon · Cookie Butter · Peppermint · Praline · Caramel Apple Butter · Grenadine · Brown Butter Toffee · Pumpkin Pie · Toffee Nut · Toasted Marshmallow</div>
+      </div>
+      <div>
+        <div class="flavor-col-hdr">Sugar Free Flavors</div>
+        <div class="flavor-items">Peach · Raspberry · Vanilla · Caramel · Hazelnut · White Chocolate</div>
+        <div class="flavor-col-hdr gap">Sauce Flavors</div>
+        <div class="flavor-items">Mocha · Caramel · White Chocolate</div>
+      </div>
+      <div>
+        <div class="flavor-col-hdr">Dirty Soda Bases</div>
+        <div class="flavor-items">Dr. Pepper · Pepsi · Sprite · Mt. Dew</div>
+        <div class="flavor-col-hdr gap">Named Dirty Sodas</div>
+        <div class="flavor-items">Beach Babe · Mrs. Vicky · The Original Adam · Barbie · Create Your Own</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>201 N Wood Street &nbsp;·&nbsp; Caney, KS 67333</span>
+  </div>
+
+</div>
+</body>
+</html>
